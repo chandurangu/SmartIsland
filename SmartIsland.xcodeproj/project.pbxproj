@@ -6,6 +6,45 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B6048C2F3001675D0053B42E /* SmartIslandApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C2E3001675D0053B42E /* SmartIslandApp.swift */; };
+		B6048C313001675D0053B42E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C303001675D0053B42E /* ContentView.swift */; };
+		B6048C333001675E0053B42E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B6048C323001675E0053B42E /* Assets.xcassets */; };
+		B6048C6730016CC20053B42E /* NavigationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C6630016C930053B42E /* NavigationState.swift */; };
+		B6048C6930016D170053B42E /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C6830016D060053B42E /* WindowManager.swift */; };
+		B6048C6B30016D7D0053B42E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C6A30016D750053B42E /* AppDelegate.swift */; };
+		B6048C6D30016DDE0053B42E /* SmartIslandState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C6C30016DD60053B42E /* SmartIslandState.swift */; };
+		B6048C6F30016EB60053B42E /* IslandVisibilityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C6E30016EA60053B42E /* IslandVisibilityState.swift */; };
+		B6048C7130016F130053B42E /* IslandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C7030016F090053B42E /* IslandController.swift */; };
+		B6048C763001707B0053B42E /* IslandPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C75300170760053B42E /* IslandPanel.swift */; };
+		B6048C77300170BF0053B42E /* IslandLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C743001700C0053B42E /* IslandLayout.swift */; };
+		B6048C793001713E0053B42E /* IslandRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C78300171350053B42E /* IslandRootView.swift */; };
+		B6048C7B300172DD0053B42E /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C7A300172D40053B42E /* NotchGeometry.swift */; };
+		B6048C7D300174820053B42E /* MouseTrackingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C7C3001739F0053B42E /* MouseTrackingService.swift */; };
+		B6048C7F300175CD0053B42E /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C7E300175C50053B42E /* TopBarView.swift */; };
+		B6048C823001783E0053B42E /* Interaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C81300178380053B42E /* Interaction.swift */; };
+		B6048C8630017F0D0053B42E /* MediaCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C8530017F040053B42E /* MediaCard.swift */; };
+		B6048C8830017FA00053B42E /* NotificationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C8730017F990053B42E /* NotificationCard.swift */; };
+		B6048C8C300181350053B42E /* WeatherCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C8B300181280053B42E /* WeatherCard.swift */; };
+		B6048C90300183770053B42E /* UtilityPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C8F300183710053B42E /* UtilityPanel.swift */; };
+		B6048C92300185820053B42E /* SlideContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C91300185770053B42E /* SlideContainerView.swift */; };
+		B6048C9430018F250053B42E /* NotificationPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6048C9330018F1B0053B42E /* NotificationPanel.swift */; };
+		B66A258530021A740002DA31 /* FirstWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A258430021A6A0002DA31 /* FirstWindowView.swift */; };
+		B66A258930021AE70002DA31 /* MediaPlaceHolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A258830021ADE0002DA31 /* MediaPlaceHolderView.swift */; };
+		B66A258B30021B0E0002DA31 /* SlidePlaceHolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A258A30021B060002DA31 /* SlidePlaceHolderView.swift */; };
+		B66A258D30021B280002DA31 /* NotificationPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A258C30021B1F0002DA31 /* NotificationPanelView.swift */; };
+		B66A259230021B970002DA31 /* PixelPetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A259130021B8D0002DA31 /* PixelPetCardView.swift */; };
+		B66A259730021E980002DA31 /* SmartIslandIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A259530021DD80002DA31 /* SmartIslandIcons.swift */; };
+		B66A259A300226CA0002DA31 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A2599300226C60002DA31 /* HomeView.swift */; };
+		B66A259E300226E10002DA31 /* WorkspaceNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A259D300226D70002DA31 /* WorkspaceNavigation.swift */; };
+		B66A25A0300226EB0002DA31 /* ShortCutBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A259F300226E50002DA31 /* ShortCutBar.swift */; };
+		B66A25A4300230A40002DA31 /* PixelPet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25A3300226FC0002DA31 /* PixelPet.swift */; };
+		B66A25A6300235510002DA31 /* MacPageDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25A5300235490002DA31 /* MacPageDots.swift */; };
+		B66A25A8300241860002DA31 /* WorkspacePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25A73002417D0002DA31 /* WorkspacePageView.swift */; };
+		B66A25AA300247890002DA31 /* SmartIslandTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25A9300247800002DA31 /* SmartIslandTheme.swift */; };
+		B66A25AD300248B30002DA31 /* AIWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25AC300248A80002DA31 /* AIWorkspaceView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		B6048C393001675E0053B42E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -25,16 +64,47 @@
 
 /* Begin PBXFileReference section */
 		B6048C2B3001675D0053B42E /* SmartIsland.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartIsland.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6048C2E3001675D0053B42E /* SmartIslandApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartIslandApp.swift; sourceTree = "<group>"; };
+		B6048C303001675D0053B42E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B6048C323001675E0053B42E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B6048C383001675E0053B42E /* SmartIslandTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmartIslandTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B6048C423001675E0053B42E /* SmartIslandUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmartIslandUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6048C6630016C930053B42E /* NavigationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationState.swift; sourceTree = "<group>"; };
+		B6048C6830016D060053B42E /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
+		B6048C6A30016D750053B42E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		B6048C6C30016DD60053B42E /* SmartIslandState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartIslandState.swift; sourceTree = "<group>"; };
+		B6048C6E30016EA60053B42E /* IslandVisibilityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandVisibilityState.swift; sourceTree = "<group>"; };
+		B6048C7030016F090053B42E /* IslandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandController.swift; sourceTree = "<group>"; };
+		B6048C743001700C0053B42E /* IslandLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandLayout.swift; sourceTree = "<group>"; };
+		B6048C75300170760053B42E /* IslandPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandPanel.swift; sourceTree = "<group>"; };
+		B6048C78300171350053B42E /* IslandRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandRootView.swift; sourceTree = "<group>"; };
+		B6048C7A300172D40053B42E /* NotchGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometry.swift; sourceTree = "<group>"; };
+		B6048C7C3001739F0053B42E /* MouseTrackingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseTrackingService.swift; sourceTree = "<group>"; };
+		B6048C7E300175C50053B42E /* TopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBarView.swift; sourceTree = "<group>"; };
+		B6048C81300178380053B42E /* Interaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Interaction.swift; sourceTree = "<group>"; };
+		B6048C8530017F040053B42E /* MediaCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaCard.swift; sourceTree = "<group>"; };
+		B6048C8730017F990053B42E /* NotificationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationCard.swift; sourceTree = "<group>"; };
+		B6048C8B300181280053B42E /* WeatherCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCard.swift; sourceTree = "<group>"; };
+		B6048C8F300183710053B42E /* UtilityPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UtilityPanel.swift; sourceTree = "<group>"; };
+		B6048C91300185770053B42E /* SlideContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideContainerView.swift; sourceTree = "<group>"; };
+		B6048C9330018F1B0053B42E /* NotificationPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPanel.swift; sourceTree = "<group>"; };
+		B66A258430021A6A0002DA31 /* FirstWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstWindowView.swift; sourceTree = "<group>"; };
+		B66A258830021ADE0002DA31 /* MediaPlaceHolderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlaceHolderView.swift; sourceTree = "<group>"; };
+		B66A258A30021B060002DA31 /* SlidePlaceHolderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlidePlaceHolderView.swift; sourceTree = "<group>"; };
+		B66A258C30021B1F0002DA31 /* NotificationPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPanelView.swift; sourceTree = "<group>"; };
+		B66A259130021B8D0002DA31 /* PixelPetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelPetCardView.swift; sourceTree = "<group>"; };
+		B66A259530021DD80002DA31 /* SmartIslandIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartIslandIcons.swift; sourceTree = "<group>"; };
+		B66A2599300226C60002DA31 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B66A259D300226D70002DA31 /* WorkspaceNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceNavigation.swift; sourceTree = "<group>"; };
+		B66A259F300226E50002DA31 /* ShortCutBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortCutBar.swift; sourceTree = "<group>"; };
+		B66A25A3300226FC0002DA31 /* PixelPet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelPet.swift; sourceTree = "<group>"; };
+		B66A25A5300235490002DA31 /* MacPageDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPageDots.swift; sourceTree = "<group>"; };
+		B66A25A73002417D0002DA31 /* WorkspacePageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePageView.swift; sourceTree = "<group>"; };
+		B66A25A9300247800002DA31 /* SmartIslandTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartIslandTheme.swift; sourceTree = "<group>"; };
+		B66A25AC300248A80002DA31 /* AIWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIWorkspaceView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		B6048C2D3001675D0053B42E /* SmartIsland */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SmartIsland;
-			sourceTree = "<group>";
-		};
 		B6048C3B3001675E0053B42E /* SmartIslandTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = SmartIslandTests;
@@ -75,7 +145,16 @@
 		B6048C223001675D0053B42E = {
 			isa = PBXGroup;
 			children = (
-				B6048C2D3001675D0053B42E /* SmartIsland */,
+				B66A259530021DD80002DA31 /* SmartIslandIcons.swift */,
+				B6048C5C30016A600053B42E /* App */,
+				B6048C7230016FD70053B42E /* Core */,
+				B6048C5B30016A580053B42E /* Managers */,
+				B6048C5A30016A500053B42E /* State */,
+				B6048C5930016A470053B42E /* Services */,
+				B6048C5830016A3C0053B42E /* Views */,
+				B6048C5730016A320053B42E /* Components */,
+				B6048C5630016A240053B42E /* Assets.xcassets */,
+				B6048C5530016A080053B42E /* Preview Content */,
 				B6048C3B3001675E0053B42E /* SmartIslandTests */,
 				B6048C453001675E0053B42E /* SmartIslandUITests */,
 				B6048C2C3001675D0053B42E /* Products */,
@@ -92,6 +171,216 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		B6048C5530016A080053B42E /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		B6048C5630016A240053B42E /* Assets.xcassets */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C323001675E0053B42E /* Assets.xcassets */,
+			);
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		B6048C5730016A320053B42E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		B6048C5830016A3C0053B42E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B66A25AB300248A20002DA31 /* AI */,
+				B66A2598300226BB0002DA31 /* Home */,
+				B66A259030021B840002DA31 /* PixelPet */,
+				B66A258430021A6A0002DA31 /* FirstWindowView.swift */,
+				B6048C6530016AC50053B42E /* Island */,
+				B6048C6430016ABD0053B42E /* TopBar */,
+				B6048C6330016AB30053B42E /* Dashboard */,
+				B6048C6230016AAD0053B42E /* Media */,
+				B6048C6130016AA30053B42E /* Notifications */,
+				B6048C6030016A950053B42E /* Shortcuts */,
+				B6048C5F30016A8D0053B42E /* Weather */,
+				B6048C5E30016A840053B42E /* Slides */,
+				B6048C5D30016A7A0053B42E /* Shared */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B6048C5930016A470053B42E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C7C3001739F0053B42E /* MouseTrackingService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B6048C5A30016A500053B42E /* State */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C6E30016EA60053B42E /* IslandVisibilityState.swift */,
+				B6048C6C30016DD60053B42E /* SmartIslandState.swift */,
+				B6048C6630016C930053B42E /* NavigationState.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		B6048C5B30016A580053B42E /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C75300170760053B42E /* IslandPanel.swift */,
+				B6048C7030016F090053B42E /* IslandController.swift */,
+				B6048C6830016D060053B42E /* WindowManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		B6048C5C30016A600053B42E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C6A30016D750053B42E /* AppDelegate.swift */,
+				B6048C2E3001675D0053B42E /* SmartIslandApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B6048C5D30016A7A0053B42E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B66A25A9300247800002DA31 /* SmartIslandTheme.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B6048C5E30016A840053B42E /* Slides */ = {
+			isa = PBXGroup;
+			children = (
+				B66A258A30021B060002DA31 /* SlidePlaceHolderView.swift */,
+				B6048C91300185770053B42E /* SlideContainerView.swift */,
+			);
+			path = Slides;
+			sourceTree = "<group>";
+		};
+		B6048C5F30016A8D0053B42E /* Weather */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C8B300181280053B42E /* WeatherCard.swift */,
+			);
+			path = Weather;
+			sourceTree = "<group>";
+		};
+		B6048C6030016A950053B42E /* Shortcuts */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Shortcuts;
+			sourceTree = "<group>";
+		};
+		B6048C6130016AA30053B42E /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				B66A258C30021B1F0002DA31 /* NotificationPanelView.swift */,
+				B6048C8730017F990053B42E /* NotificationCard.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
+		B6048C6230016AAD0053B42E /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				B66A258830021ADE0002DA31 /* MediaPlaceHolderView.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		B6048C6330016AB30053B42E /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C8F300183710053B42E /* UtilityPanel.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		B6048C6430016ABD0053B42E /* TopBar */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C7E300175C50053B42E /* TopBarView.swift */,
+			);
+			path = TopBar;
+			sourceTree = "<group>";
+		};
+		B6048C6530016AC50053B42E /* Island */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C78300171350053B42E /* IslandRootView.swift */,
+				B6048C303001675D0053B42E /* ContentView.swift */,
+			);
+			path = Island;
+			sourceTree = "<group>";
+		};
+		B6048C7230016FD70053B42E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C803001782E0053B42E /* Constants */,
+				B6048C73300170030053B42E /* Layout */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		B6048C73300170030053B42E /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C7A300172D40053B42E /* NotchGeometry.swift */,
+				B6048C743001700C0053B42E /* IslandLayout.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		B6048C803001782E0053B42E /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				B6048C81300178380053B42E /* Interaction.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+		B66A259030021B840002DA31 /* PixelPet */ = {
+			isa = PBXGroup;
+			children = (
+				B66A259130021B8D0002DA31 /* PixelPetCardView.swift */,
+			);
+			path = PixelPet;
+			sourceTree = "<group>";
+		};
+		B66A2598300226BB0002DA31 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				B66A25A73002417D0002DA31 /* WorkspacePageView.swift */,
+				B66A25A5300235490002DA31 /* MacPageDots.swift */,
+				B66A25A3300226FC0002DA31 /* PixelPet.swift */,
+				B6048C9330018F1B0053B42E /* NotificationPanel.swift */,
+				B66A259F300226E50002DA31 /* ShortCutBar.swift */,
+				B66A259D300226D70002DA31 /* WorkspaceNavigation.swift */,
+				B6048C8530017F040053B42E /* MediaCard.swift */,
+				B66A2599300226C60002DA31 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		B66A25AB300248A20002DA31 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				B66A25AC300248A80002DA31 /* AIWorkspaceView.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -106,9 +395,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				B6048C2D3001675D0053B42E /* SmartIsland */,
 			);
 			name = SmartIsland;
 			packageProductDependencies = (
@@ -212,6 +498,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B6048C333001675E0053B42E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,6 +523,41 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B66A25A8300241860002DA31 /* WorkspacePageView.swift in Sources */,
+				B6048C7130016F130053B42E /* IslandController.swift in Sources */,
+				B66A259A300226CA0002DA31 /* HomeView.swift in Sources */,
+				B6048C6D30016DDE0053B42E /* SmartIslandState.swift in Sources */,
+				B6048C6F30016EB60053B42E /* IslandVisibilityState.swift in Sources */,
+				B6048C9430018F250053B42E /* NotificationPanel.swift in Sources */,
+				B6048C8830017FA00053B42E /* NotificationCard.swift in Sources */,
+				B66A25A4300230A40002DA31 /* PixelPet.swift in Sources */,
+				B6048C313001675D0053B42E /* ContentView.swift in Sources */,
+				B6048C8630017F0D0053B42E /* MediaCard.swift in Sources */,
+				B6048C7F300175CD0053B42E /* TopBarView.swift in Sources */,
+				B6048C6930016D170053B42E /* WindowManager.swift in Sources */,
+				B6048C8C300181350053B42E /* WeatherCard.swift in Sources */,
+				B66A258B30021B0E0002DA31 /* SlidePlaceHolderView.swift in Sources */,
+				B66A25A0300226EB0002DA31 /* ShortCutBar.swift in Sources */,
+				B66A258530021A740002DA31 /* FirstWindowView.swift in Sources */,
+				B66A259730021E980002DA31 /* SmartIslandIcons.swift in Sources */,
+				B6048C823001783E0053B42E /* Interaction.swift in Sources */,
+				B66A259E300226E10002DA31 /* WorkspaceNavigation.swift in Sources */,
+				B6048C6730016CC20053B42E /* NavigationState.swift in Sources */,
+				B66A25AA300247890002DA31 /* SmartIslandTheme.swift in Sources */,
+				B6048C6B30016D7D0053B42E /* AppDelegate.swift in Sources */,
+				B66A25A6300235510002DA31 /* MacPageDots.swift in Sources */,
+				B6048C7D300174820053B42E /* MouseTrackingService.swift in Sources */,
+				B66A25AD300248B30002DA31 /* AIWorkspaceView.swift in Sources */,
+				B6048C2F3001675D0053B42E /* SmartIslandApp.swift in Sources */,
+				B6048C92300185820053B42E /* SlideContainerView.swift in Sources */,
+				B66A258D30021B280002DA31 /* NotificationPanelView.swift in Sources */,
+				B6048C77300170BF0053B42E /* IslandLayout.swift in Sources */,
+				B6048C90300183770053B42E /* UtilityPanel.swift in Sources */,
+				B66A258930021AE70002DA31 /* MediaPlaceHolderView.swift in Sources */,
+				B6048C793001713E0053B42E /* IslandRootView.swift in Sources */,
+				B6048C7B300172DD0053B42E /* NotchGeometry.swift in Sources */,
+				B6048C763001707B0053B42E /* IslandPanel.swift in Sources */,
+				B66A259230021B970002DA31 /* PixelPetCardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
