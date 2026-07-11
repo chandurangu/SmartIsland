@@ -34,16 +34,17 @@ struct NotchGeometry {
             x: screen.frame.midX,
             y: screen.frame.maxY
         )
-
+        
         let horizontalDistance = mouseLocation.x - notchCenter.x
         let verticalDistance = mouseLocation.y - notchCenter.y
-
+        
         let distance = sqrt(
             horizontalDistance * horizontalDistance
             + verticalDistance * verticalDistance
         )
-
-        return distance <=    Interaction.magneticTriggerRadius }
+        
+        return distance <= Interaction.magneticTriggerRadius
+    }
 
     static func isInsideIsland(
         mouseLocation: CGPoint,

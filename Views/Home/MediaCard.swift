@@ -4,6 +4,8 @@ import SwiftUI
 struct MediaCard: View {
 
     @ObservedObject var navigation: NavigationState
+    @ObservedObject private var media =
+        LiveMediaState.shared
 
     var body: some View {
         ZStack {
@@ -104,20 +106,62 @@ struct MediaCard: View {
 
             VStack(alignment: .leading, spacing: 7) {
 
-                Text("Nothing Playing")
+                Text(media.title)
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.9))
                     .lineLimit(1)
 
-                Text("Play something from your Mac")
+                Text(
+                    media.appName.isEmpty
+                    ? media.artist
+                    : "\(media.artist) • \(media.appName)"
+                )
                     .font(.system(size: 11))
                     .foregroundStyle(.white.opacity(0.4))
                     .lineLimit(1)
 
-                Capsule()
-                    .fill(Color.white.opacity(0.1))
+                VStack(spacing: 5) {
+
+                    GeometryReader { geometry in
+                        ZStack(alignment: .leading) {
+
+                            Capsule()
+                                .fill(
+                                    Color.white.opacity(0.10)
+                                )
+
+                            Capsule()
+                                .fill(
+                                    Color.white.opacity(0.72)
+                                )
+                                .frame(
+                                    width:
+                                        geometry.size.width
+                                        * media.progress
+                                )
+                        }
+                    }
                     .frame(height: 3)
-                    .padding(.top, 8)
+
+                    HStack {
+                        Text(formatTime(media.position))
+
+                        Spacer()
+
+                        Text(formatTime(media.duration))
+                    }
+                    .font(
+                        .system(
+                            size: 8,
+                            weight: .medium,
+                            design: .rounded
+                        )
+                    )
+                    .foregroundStyle(
+                        .white.opacity(0.30)
+                    )
+                }
+                .padding(.top, 8)
             }
 
             Spacer(minLength: 0)
@@ -129,11 +173,19 @@ struct MediaCard: View {
 
             mediaButton(
                 icon: "backward.fill"
-            )
+            ) {
+                MediaKeyService.shared.previousTrack()
+                refreshMedia(after: 0.45)
+            }
 
             mediaButton(
-                icon: "play.fill"
-            )
+                icon: media.isPlaying
+                    ? "pause.fill"
+                    : "play.fill"
+            ) {
+                MediaKeyService.shared.playPause()
+                refreshMedia(after: 0.30)
+            }
             .frame(width: 38, height: 38)
             .background {
                 Circle()
@@ -142,19 +194,23 @@ struct MediaCard: View {
 
             mediaButton(
                 icon: "forward.fill"
-            )
+            ) {
+                MediaKeyService.shared.nextTrack()
+                refreshMedia(after: 0.45)
+            }
         }
     }
 
     private func mediaButton(
-        icon: String
+        icon: String,
+        action: @escaping () -> Void
     ) -> some View {
         Button {
-            // Real media action will be connected later.
+            action()
         } label: {
             Image(systemName: icon)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.8))
+                .foregroundStyle(.white.opacity(0.82))
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle())
         }
@@ -302,5 +358,35 @@ struct MediaCard: View {
                 tool != .media
             }
         )
+    }
+    private func formatTime(
+        _ seconds: Double
+    ) -> String {
+
+        guard seconds.isFinite,
+              seconds >= 0
+        else {
+            return "0:00"
+        }
+
+        let totalSeconds = Int(seconds)
+        let minutes = totalSeconds / 60
+        let remainingSeconds =
+            totalSeconds % 60
+
+        return String(
+            format: "%d:%02d",
+            minutes,
+            remainingSeconds
+        )
+    }
+    private func refreshMedia(
+        after delay: TimeInterval
+    ) {
+        DispatchQueue.main.asyncAfter(
+            deadline: .now() + delay
+        ) {
+            media.refresh()
+        }
     }
 }

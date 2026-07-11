@@ -1,42 +1,67 @@
 import AppKit
 import Combine
 
-@MainActor
 final class MouseTrackingService: ObservableObject {
 
-    @Published private(set) var mouseLocation: CGPoint = .zero
+    @Published private(set) var isPointerInsideIsland = false
 
-    private var timerCancellable: AnyCancellable?
+    private weak var panel: NSPanel?
+    private var monitor: Any?
+    private var timer: Timer?
 
-    func start() {
-        stop()
+    func attach(to panel: NSPanel) {
+        self.panel = panel
 
-        updateMouseLocation()
-
-        timerCancellable = Timer
-            .publish(
-                every: 1.0 / 30.0,
-                on: .main,
-                in: .common
-            )
-            .autoconnect()
-            .sink { [weak self] _ in
-                self?.updateMouseLocation()
-            }
+        startMonitoring()
     }
 
-    func stop() {
-        timerCancellable?.cancel()
-        timerCancellable = nil
+    func stopMonitoring() {
+        if let monitor {
+            NSEvent.removeMonitor(monitor)
+            self.monitor = nil
+        }
+
+        timer?.invalidate()
+        timer = nil
     }
 
-    private func updateMouseLocation() {
-        let newLocation = NSEvent.mouseLocation
+    private func startMonitoring() {
+        stopMonitoring()
 
-        guard newLocation != mouseLocation else {
+        monitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.mouseMoved, .leftMouseDragged]
+        ) { [weak self] _ in
+            self?.updatePointerState()
+        }
+
+        timer = Timer.scheduledTimer(
+            withTimeInterval: 0.08,
+            repeats: true
+        ) { [weak self] _ in
+            self?.updatePointerState()
+        }
+
+        updatePointerState()
+    }
+
+    private func updatePointerState() {
+        guard let panel else {
             return
         }
 
-        mouseLocation = newLocation
+        let mouseLocation = NSEvent.mouseLocation
+        let isInside = panel.frame.contains(mouseLocation)
+
+        guard isInside != isPointerInsideIsland else {
+            return
+        }
+
+        DispatchQueue.main.async {
+            self.isPointerInsideIsland = isInside
+        }
+    }
+
+    deinit {
+        stopMonitoring()
     }
 }
