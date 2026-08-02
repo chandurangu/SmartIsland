@@ -27,11 +27,12 @@ struct LiveMediaInfo: Sendable {
 // MARK: - Live Media Service
 
 final class LiveMediaService: @unchecked Sendable {
-
+    
     private let mediaQueue = DispatchQueue(
         label: "com.smartisland.live-media",
-        qos: .utility
+        qos: .userInitiated
     )
+
 
     /*
      Safari polling is temporarily disabled because scanning
@@ -49,18 +50,22 @@ final class LiveMediaService: @unchecked Sendable {
     ) {
         mediaQueue.async { [weak self] in
             guard let self else {
-                completion(.empty)
+                DispatchQueue.main.async {
+                    completion(.empty)
+                }
                 return
             }
 
             let mediaInfo =
                 self.fetchCurrentMediaSynchronously()
 
-            completion(mediaInfo)
+            DispatchQueue.main.async {
+                completion(mediaInfo)
+            }
         }
     }
-
-    // MARK: - Source Selection
+    
+// MARK: - Source Selection
 
     private func fetchCurrentMediaSynchronously()
         -> LiveMediaInfo {
@@ -114,24 +119,35 @@ final class LiveMediaService: @unchecked Sendable {
 
     private func readSpotify() -> LiveMediaInfo? {
 
+        print("READING SPOTIFY...")
+
         guard isApplicationRunning(
             bundleIdentifier: "com.spotify.client"
         ) else {
+            print("Spotify not running")
             return nil
         }
 
+        
+        
         let source = """
         tell application "Spotify"
             try
-                set trackName to name of current track
-                set artistName to artist of current track
-                set playerStateText to player state as text
-                set playerPositionValue to player position
-                set trackDurationValue to duration of current track / 1000
+                if player state is stopped then
+                    return "NO_MEDIA"
+                end if
 
-                return trackName & "||" & artistName & "||" & playerStateText & "||" & playerPositionValue & "||" & trackDurationValue
-            on error
-                return "NO_MEDIA"
+                set trackNameText to name of current track as text
+                set artistNameText to artist of current track as text
+                set albumNameText to album of current track as text
+                set playerStateText to player state as text
+                set playerPositionText to player position as text
+                set trackDurationText to duration of current track as text
+
+                return trackNameText & "||" & artistNameText & "||" & albumNameText & "||" & playerStateText & "||" & playerPositionText & "||" & trackDurationText
+
+            on error errorMessage number errorNumber
+                return "SCRIPT_ERROR||" & errorNumber & "||" & errorMessage
             end try
         end tell
         """
@@ -141,31 +157,32 @@ final class LiveMediaService: @unchecked Sendable {
         else {
             return nil
         }
-
-        let parts = output.components(
-            separatedBy: "||"
-        )
-
-        guard parts.count >= 5 else {
+        
+        if output.hasPrefix("SCRIPT_ERROR") {
+            print("SPOTIFY ERROR: \(output)")
             return nil
         }
 
-        let stateText = parts[2]
-            .trimmingCharacters(
-                in: .whitespacesAndNewlines
-            )
-            .lowercased()
+        let parts = output.components(separatedBy: "||")
+
+        guard parts.count >= 6 else {
+            print("INVALID SPOTIFY OUTPUT: \(output)")
+            return nil
+        }
+
+        let stateText = cleaned(parts[3]).lowercased()
 
         return LiveMediaInfo(
             title: cleaned(parts[0]),
             artist: cleaned(parts[1]),
             appName: "Spotify",
-            isPlaying: stateText.contains("playing"),
-            position: Double(cleaned(parts[3])) ?? 0,
-            duration: Double(cleaned(parts[4])) ?? 0
+            isPlaying:
+                stateText == "playing" ||
+                stateText.contains("playing"),
+            position: parseNumber(parts[4]),
+            duration: parseNumber(parts[5])
         )
     }
-
     // MARK: - Apple Music
 
     private func readAppleMusic() -> LiveMediaInfo? {
@@ -183,15 +200,15 @@ final class LiveMediaService: @unchecked Sendable {
                     return "NO_MEDIA"
                 end if
 
-                set trackName to name of current track
-                set artistName to artist of current track
+                set trackNameText to name of current track as text
+                set artistNameText to artist of current track as text
                 set playerStateText to player state as text
-                set playerPositionValue to player position
-                set trackDurationValue to duration of current track
+                set playerPositionText to player position as text
+                set trackDurationText to duration of current track as text
 
-                return trackName & "||" & artistName & "||" & playerStateText & "||" & playerPositionValue & "||" & trackDurationValue
-            on error
-                return "NO_MEDIA"
+                return trackNameText & "||" & artistNameText & "||" & playerStateText & "||" & playerPositionText & "||" & trackDurationText
+            on error errorMessage number errorNumber
+                return "SCRIPT_ERROR||" & errorNumber & "||" & errorMessage
             end try
         end tell
         """
@@ -202,27 +219,32 @@ final class LiveMediaService: @unchecked Sendable {
             return nil
         }
 
+        if output.hasPrefix("SCRIPT_ERROR") {
+            print("APPLE MUSIC METADATA ERROR: \(output)")
+            return nil
+        }
+
         let parts = output.components(
             separatedBy: "||"
         )
 
         guard parts.count >= 5 else {
+            print("APPLE MUSIC INVALID OUTPUT: \(output)")
             return nil
         }
 
-        let stateText = parts[2]
-            .trimmingCharacters(
-                in: .whitespacesAndNewlines
-            )
+        let stateText = cleaned(parts[2])
             .lowercased()
 
         return LiveMediaInfo(
             title: cleaned(parts[0]),
             artist: cleaned(parts[1]),
             appName: "Apple Music",
-            isPlaying: stateText.contains("playing"),
-            position: Double(cleaned(parts[3])) ?? 0,
-            duration: Double(cleaned(parts[4])) ?? 0
+            isPlaying:
+                stateText == "playing" ||
+                stateText.contains("playing"),
+            position: parseNumber(parts[3]),
+            duration: parseNumber(parts[4])
         )
     }
 
@@ -372,57 +394,27 @@ final class LiveMediaService: @unchecked Sendable {
         _ source: String
     ) -> String? {
 
-        guard let script = NSAppleScript(
-            source: source
-        ) else {
-            print(
-                "LIVE MEDIA ERROR: Could not create AppleScript"
-            )
+        DispatchQueue.main.sync {
+            
+            print("Main thread:", Thread.isMainThread)
 
-            return nil
-        }
-
-        var error: NSDictionary?
-
-        let result = script.executeAndReturnError(
-            &error
-        )
-
-        if let error {
-
-            let errorNumber =
-                error[NSAppleScript.errorNumber]
-                as? Int ?? 0
-
-            // App unavailable or not running.
-            // This is expected and should remain silent.
-            if errorNumber == -600 {
+            guard let script = NSAppleScript(source: source) else {
+                print("Cannot create script")
                 return nil
             }
 
-            let appName =
-                error[NSAppleScript.errorAppName]
-                as? String ?? "Unknown"
+            var error: NSDictionary?
 
-            let message =
-                error[NSAppleScript.errorMessage]
-                as? String ?? "Unknown error"
+            let result = script.executeAndReturnError(&error)
 
-            print("""
-            ------------------------------
-            LIVE MEDIA ERROR
-            App     : \(appName)
-            Code    : \(errorNumber)
-            Message : \(message)
-            ------------------------------
-            """)
+            if let error {
+                print(error)
+                return nil
+            }
 
-            return nil
+            return result.stringValue
         }
-
-        return result.stringValue
     }
-
     // MARK: - Helpers
 
     private func cleaned(
@@ -431,5 +423,17 @@ final class LiveMediaService: @unchecked Sendable {
         value.trimmingCharacters(
             in: .whitespacesAndNewlines
         )
+    }
+    private func parseNumber(
+        _ value: String
+    ) -> Double {
+
+        let cleanedValue = cleaned(value)
+            .replacingOccurrences(
+                of: ",",
+                with: "."
+            )
+
+        return Double(cleanedValue) ?? 0
     }
 }

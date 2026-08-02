@@ -128,8 +128,9 @@ struct MediaPlaceholderView: View {
             // Real controls will be added later.
         } label: {
             Image(systemName: icon)
-                .font(.system(size: size, weight: .semibold))
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.82))
+                .contentTransition(.symbolEffect(.replace))
                 .frame(width: 34, height: 34)
         }
         .buttonStyle(.plain)

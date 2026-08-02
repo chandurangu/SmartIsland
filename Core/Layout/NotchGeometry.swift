@@ -2,7 +2,10 @@ import AppKit
 
 struct NotchGeometry {
 
-    static func hiddenFrame(on screen: NSScreen) -> NSRect {
+    static func hiddenFrame(
+        on screen: NSScreen
+    ) -> NSRect {
+
         frame(
             width: IslandLayout.hiddenWidth,
             height: IslandLayout.hiddenHeight,
@@ -10,7 +13,10 @@ struct NotchGeometry {
         )
     }
 
-    static func compactFrame(on screen: NSScreen) -> NSRect {
+    static func compactFrame(
+        on screen: NSScreen
+    ) -> NSRect {
+
         frame(
             width: IslandLayout.compactWidth,
             height: IslandLayout.compactHeight,
@@ -18,7 +24,10 @@ struct NotchGeometry {
         )
     }
 
-    static func expandedFrame(on screen: NSScreen) -> NSRect {
+    static func expandedFrame(
+        on screen: NSScreen
+    ) -> NSRect {
+
         frame(
             width: IslandLayout.expandedWidth,
             height: IslandLayout.expandedHeight,
@@ -27,35 +36,24 @@ struct NotchGeometry {
     }
 
     static func isInsideMagneticTrigger(
-        mouseLocation: CGPoint,
+        mouseLocation: NSPoint,
         on screen: NSScreen
     ) -> Bool {
-        let notchCenter = CGPoint(
-            x: screen.frame.midX,
-            y: screen.frame.maxY
-        )
-        
-        let horizontalDistance = mouseLocation.x - notchCenter.x
-        let verticalDistance = mouseLocation.y - notchCenter.y
-        
-        let distance = sqrt(
-            horizontalDistance * horizontalDistance
-            + verticalDistance * verticalDistance
-        )
-        
-        return distance <= Interaction.magneticTriggerRadius
+
+        triggerFrame(on: screen).contains(mouseLocation)
     }
 
     static func isInsideIsland(
         mouseLocation: CGPoint,
         islandFrame: NSRect
     ) -> Bool {
-        let paddedFrame = islandFrame.insetBy(
-            dx: -Interaction.islandExitPadding,
-            dy: -Interaction.islandExitPadding
-        )
 
-        return paddedFrame.contains(mouseLocation)
+        islandFrame
+            .insetBy(
+                dx: -Interaction.islandExitPadding,
+                dy: -Interaction.islandExitPadding
+            )
+            .contains(mouseLocation)
     }
 
     private static func frame(
@@ -66,17 +64,41 @@ struct NotchGeometry {
 
         let topInset = screen.safeAreaInsets.top
 
-        let x = screen.frame.midX - width / 2
-
-        let y = screen.frame.maxY
-            - topInset
-            - height
-
         return NSRect(
-            x: x,
-            y: y,
+            x: screen.frame.midX - width / 2,
+            y: screen.frame.maxY - topInset - height,
             width: width,
             height: height
         )
+    }
+
+    static func triggerFrame(
+        on screen: NSScreen
+    ) -> NSRect {
+
+        // Build the trigger from the compact island,
+        // not the tiny hidden capsule.
+        let island = compactFrame(on: screen)
+
+        return island.insetBy(
+            dx: -18,
+            dy: -12
+        )
+    }
+    static func isInsideTrigger(
+        _ mouseLocation: NSPoint,
+        on screen: NSScreen
+    ) -> Bool {
+
+        let triggerWidth: CGFloat = 200
+        let triggerHeight: CGFloat = 46
+
+        let triggerFrame = NSRect(
+            x: screen.frame.midX - triggerWidth / 2,
+            y: screen.frame.maxY - triggerHeight + 12,
+            width: triggerWidth,
+            height: triggerHeight
+        )
+        return triggerFrame.contains(mouseLocation)
     }
 }

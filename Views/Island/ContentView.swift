@@ -1,9 +1,3 @@
-//
-//  ContentView.swift
-//  SmartIsland
-//
-//  Created by RANGU CHANDRA SHEKHAR on 10/07/26.
-//
 
 import SwiftUI
 

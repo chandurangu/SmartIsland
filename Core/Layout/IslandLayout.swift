@@ -4,14 +4,16 @@ enum IslandLayout {
 
     // MARK: - Window Sizes
 
-    static let hiddenWidth: CGFloat = 220
+    static let hiddenWidth: CGFloat = 170
     static let hiddenHeight: CGFloat = 10
 
     static let compactWidth: CGFloat = 520
     static let compactHeight: CGFloat = 68
 
-    static let expandedWidth: CGFloat = 910
-    static let expandedHeight: CGFloat = 385
+    static let expandedWidth: CGFloat = 920
+    static let expandedHeight: CGFloat = 410
+
+    static let mediaCardHeight: CGFloat = 250
 
     // MARK: - Shape
 
@@ -21,12 +23,11 @@ enum IslandLayout {
     // MARK: - Spacing
 
     static let horizontalPadding: CGFloat = 20
-    static let topBarHeight: CGFloat = 68
+    static let topBarHeight: CGFloat = 60
     static let dockHeight: CGFloat = 68
 
     static let contentHorizontalPadding: CGFloat = 18
     static let contentVerticalPadding: CGFloat = 16
-    
 
     // MARK: - Home Workspace Layout
 
@@ -35,6 +36,8 @@ enum IslandLayout {
     static let homeBottomPadding: CGFloat = 12
 
     static let homeColumnSpacing: CGFloat = 14
+
+    // Increased from 390
     static let homeRightColumnWidth: CGFloat = 410
 
     static let shortcutBarHeight: CGFloat = 64

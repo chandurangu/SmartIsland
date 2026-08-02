@@ -7,9 +7,10 @@ final class IslandController {
     let state: SmartIslandState
 
     private var trackingTimer: Timer?
-    private var hideTask: Task<Void, Never>?
+    private var pendingHideTask: Task<Void, Never>?
 
-    // Opens only once until the cursor leaves the notch trigger.
+    /// Prevents the island from reopening repeatedly
+    /// while the cursor remains inside the notch trigger.
     private var notchTriggerArmed = true
 
     init(
@@ -23,10 +24,10 @@ final class IslandController {
     // MARK: - Start
 
     func start() {
-        stopTrackingTimer()
+        stop()
 
         let timer = Timer(
-            timeInterval: 0.06,
+            timeInterval: 0.04,
             repeats: true
         ) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -47,148 +48,137 @@ final class IslandController {
     // MARK: - Stop
 
     func stop() {
-        cancelPendingHide()
-        stopTrackingTimer()
-        state.mouse.stopMonitoring()
-    }
-
-    private func stopTrackingTimer() {
         trackingTimer?.invalidate()
         trackingTimer = nil
+
+        cancelPendingHide()
     }
 
     // MARK: - Mouse Tracking
 
     private func checkMousePosition() {
-        guard let screen =
-                windowManager.activeScreen
-                ?? NSScreen.main
-        else {
+        guard let screen = screenContainingMouse() else {
             return
         }
 
         let mouseLocation = NSEvent.mouseLocation
 
-        let insideTrigger =
-            NotchGeometry.isInsideMagneticTrigger(
-                mouseLocation: mouseLocation,
-                on: screen
-            )
+        let isInsideTrigger = NotchGeometry.isInsideTrigger(
+            mouseLocation,
+            on: screen
+        )
 
-        let insideIsland: Bool
+        let isIslandVisible = windowManager.isIslandVisible
 
-        if let islandFrame = windowManager.currentFrame {
-            insideIsland =
-                NotchGeometry.isInsideIsland(
-                    mouseLocation: mouseLocation,
-                    islandFrame: islandFrame
-                )
+        let isInsideIsland: Bool
+
+        if let islandFrame = windowManager.currentFrame,
+           isIslandVisible {
+            isInsideIsland = islandFrame.contains(mouseLocation)
         } else {
-            insideIsland = false
+            isInsideIsland = false
         }
 
-        // Re-arm only after leaving the notch area.
-        if !insideTrigger {
+        // Cursor has completely left the notch.
+        // The trigger can now be used again.
+        if !isInsideTrigger && !isIslandVisible {
             notchTriggerArmed = true
         }
 
-        switch state.visibility.visibility {
+        // Island is hidden and cursor enters notch.
+        if !isIslandVisible {
+            cancelPendingHide()
 
-        case .hidden:
-            if insideTrigger && notchTriggerArmed {
+            if isInsideTrigger && notchTriggerArmed {
                 notchTriggerArmed = false
-                openIsland()
+                openIsland(on: screen)
             }
 
-        case .compact, .expanded:
-            // The trigger OR the island keeps it open.
-            if insideTrigger || insideIsland {
-                cancelPendingHide()
-            } else {
-                scheduleHide()
-            }
-        }
-    }
-
-    // MARK: - Open
-
-    private func openIsland() {
-        cancelPendingHide()
-
-        windowManager.showExpanded()
-        state.visibility.showExpanded()
-    }
-
-    // MARK: - Hide
-
-    private func scheduleHide() {
-        guard hideTask == nil else {
             return
         }
 
-        hideTask = Task { [weak self] in
-            guard let self else {
-                return
-            }
+        // Keep the island open while cursor is inside
+        // either the island or the notch trigger.
+        if isInsideIsland || isInsideTrigger {
+            cancelPendingHide()
+            return
+        }
 
-            let nanoseconds = UInt64(
-                Interaction.hideDelay
-                * 1_000_000_000
-            )
+        // Cursor has left both areas.
+        scheduleHide()
+    }
 
+    // MARK: - Opening
+
+    private func openIsland(on screen: NSScreen) {
+        cancelPendingHide()
+
+        windowManager.showIsland(on: screen)
+        windowManager.showExpanded()
+    }
+
+    // MARK: - Closing
+
+    private func scheduleHide() {
+        guard pendingHideTask == nil else {
+            return
+        }
+
+        pendingHideTask = Task { [weak self] in
             try? await Task.sleep(
-                nanoseconds: nanoseconds
+                for: .milliseconds(140)
             )
 
             guard !Task.isCancelled else {
                 return
             }
 
-            guard let screen =
-                    self.windowManager.activeScreen
-                    ?? NSScreen.main
-            else {
-                self.hideTask = nil
-                return
-            }
+            await MainActor.run {
+                guard let self else {
+                    return
+                }
 
-            let mouseLocation = NSEvent.mouseLocation
+                self.pendingHideTask = nil
 
-            let stillInsideTrigger =
-                NotchGeometry.isInsideMagneticTrigger(
-                    mouseLocation: mouseLocation,
-                    on: screen
-                )
+                let mouseLocation = NSEvent.mouseLocation
 
-            let stillInsideIsland: Bool
+                let insideIsland =
+                    self.windowManager.currentFrame?.contains(mouseLocation)
+                    ?? false
 
-            if let islandFrame =
-                    self.windowManager.currentFrame {
-                stillInsideIsland =
-                    NotchGeometry.isInsideIsland(
-                        mouseLocation: mouseLocation,
-                        islandFrame: islandFrame
+                let insideTrigger: Bool
+
+                if let screen = self.screenContainingMouse() {
+                    insideTrigger = NotchGeometry.isInsideTrigger(
+                        mouseLocation,
+                        on: screen
                     )
-            } else {
-                stillInsideIsland = false
-            }
+                } else {
+                    insideTrigger = false
+                }
 
-            // Do not hide while the cursor is in either area.
-            guard !stillInsideTrigger,
-                  !stillInsideIsland
-            else {
-                self.hideTask = nil
-                return
-            }
+                // Verify the cursor is still outside before hiding.
+                guard !insideIsland && !insideTrigger else {
+                    return
+                }
 
-            self.windowManager.hideIsland()
-            self.state.visibility.hide()
-            self.hideTask = nil
+                self.windowManager.hideIsland()
+            }
         }
     }
 
     private func cancelPendingHide() {
-        hideTask?.cancel()
-        hideTask = nil
+        pendingHideTask?.cancel()
+        pendingHideTask = nil
+    }
+
+    // MARK: - Screen Detection
+
+    private func screenContainingMouse() -> NSScreen? {
+        let mouseLocation = NSEvent.mouseLocation
+
+        return NSScreen.screens.first {
+            $0.frame.contains(mouseLocation)
+        } ?? NSScreen.main
     }
 }

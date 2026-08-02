@@ -95,7 +95,7 @@ struct WorkspaceNavigation: View {
                             .fill(Color.white.opacity(0.06))
                             .frame(width: 28, height: 28)
                     }
-
+                    
                     Image(systemName: page.icon)
                         .font(
                             .system(
@@ -110,7 +110,8 @@ struct WorkspaceNavigation: View {
                                 isOpen || isHovered ? 0.78 : 0.42
                             )
                         )
-                        .scaleEffect(isHovered ? 1.08 : 1)
+
+                    
                 }
                 .frame(height: 28)
 

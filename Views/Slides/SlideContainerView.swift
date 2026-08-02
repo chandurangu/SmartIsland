@@ -32,10 +32,23 @@ struct SlideContainerView: View {
                 )
 
             case .games:
-                placeholder(
-                    icon: "gamecontroller.fill",
-                    title: "Games"
-                )
+                GamesView { game in
+
+                    switch game {
+
+                    case .game2048:
+                        print("2048")
+
+                    case .flappyBird:
+                        print("Flappy Bird")
+
+                    case .snake:
+                        print("Snake")
+
+                    case .tetris:
+                        print("Tetris")
+                    }
+                }
 
             case .meeting:
                 placeholder(

@@ -1,6 +1,5 @@
 import AppKit
 import SwiftUI
-import QuartzCore
 
 @MainActor
 final class WindowManager {
@@ -10,40 +9,50 @@ final class WindowManager {
     private(set) var window: IslandPanel?
     private(set) var activeScreen: NSScreen?
 
+    private var animationGeneration = 0
+
     var currentFrame: NSRect? {
         window?.frame
+    }
+
+    var isIslandVisible: Bool {
+        guard let window else {
+            return false
+        }
+
+        return window.isVisible &&
+               window.alphaValue > 0.01 &&
+               state.visibility.visibility != .hidden
     }
 
     init(state: SmartIslandState) {
         self.state = state
     }
 
-    // MARK: - Show Island
+    // MARK: - Create / Show Window
 
-    func showIsland() {
+    func showIsland(on screen: NSScreen? = nil) {
+        animationGeneration += 1
+
+        let targetScreen = screen ?? resolvedScreen()
+        activeScreen = targetScreen
 
         if let window {
-            state.mouse.attach(to: window)
-            window.orderFrontRegardless()
+            window.alphaValue = 1
+
+            if !window.isVisible {
+                window.orderFrontRegardless()
+            }
+
             return
         }
-
-        guard let screen = NSScreen.main else {
-            return
-        }
-
-        activeScreen = screen
 
         let hostingController = NSHostingController(
-            rootView: IslandRootView(
-                state: state
-            )
+            rootView: IslandRootView(state: state)
         )
 
         let islandWindow = IslandPanel(
-            contentRect: NotchGeometry.hiddenFrame(
-                on: screen
-            ),
+            contentRect: NotchGeometry.hiddenFrame(on: targetScreen),
             styleMask: [
                 .borderless,
                 .nonactivatingPanel
@@ -52,165 +61,144 @@ final class WindowManager {
             defer: false
         )
 
-        // MARK: Content
-
-        islandWindow.contentViewController =
-            hostingController
-
-        islandWindow.contentView?.wantsLayer = true
-        islandWindow.contentView?.needsDisplay = true
-
-        islandWindow.displayIfNeeded()
-
-        // MARK: Appearance
-
-        islandWindow.backgroundColor = .clear
-        islandWindow.isOpaque = false
-        islandWindow.hasShadow = false
-
-        // MARK: Window Behaviour
+        islandWindow.contentViewController = hostingController
 
         islandWindow.level = .statusBar
 
         islandWindow.collectionBehavior = [
             .canJoinAllSpaces,
-            .fullScreenAuxiliary,
-            .stationary
+            .stationary,
+            .fullScreenAuxiliary
         ]
 
-        islandWindow.isFloatingPanel = true
+        islandWindow.isOpaque = false
+        islandWindow.backgroundColor = .clear
+        islandWindow.hasShadow = false
         islandWindow.hidesOnDeactivate = false
-        islandWindow.becomesKeyOnlyIfNeeded = true
-
-        islandWindow.isMovable = false
-        islandWindow.isMovableByWindowBackground = false
-
-        // Allows the SwiftUI content to receive clicks.
         islandWindow.ignoresMouseEvents = false
+        islandWindow.acceptsMouseMovedEvents = true
+        islandWindow.alphaValue = 1
 
-        // Keep the panel available without activating the app.
-        islandWindow.canHide = false
-
-        // Store the window before attaching tracking.
         window = islandWindow
-
-        // Track the actual panel frame instead of relying
-        // only on SwiftUI hover areas.
-        state.mouse.attach(
-            to: islandWindow
-        )
 
         islandWindow.orderFrontRegardless()
     }
 
-    // MARK: - Visibility States
-
-    func showCompact() {
-        guard let screen = resolvedScreen() else {
-            return
-        }
-
-        animateWindow(
-            to: NotchGeometry.compactFrame(
-                on: screen
-            )
-        )
-    }
+    // MARK: - Expanded
 
     func showExpanded() {
-        guard let screen = resolvedScreen() else {
-            return
-        }
-
-        animateWindow(
-            to: NotchGeometry.expandedFrame(
-                on: screen
-            )
-        )
-    }
-
-    func hideIsland() {
-        guard let screen = resolvedScreen() else {
-            return
-        }
-
-        animateWindow(
-            to: NotchGeometry.hiddenFrame(
-                on: screen
-            )
-        )
-    }
-
-    // MARK: - Screen Resolution
-
-    private func resolvedScreen() -> NSScreen? {
-
-        if let window,
-           let screen = window.screen {
-            activeScreen = screen
-            return screen
-        }
-
-        if let activeScreen {
-            return activeScreen
-        }
-
-        guard let screen = NSScreen.main else {
-            return nil
-        }
-
-        activeScreen = screen
-        return screen
-    }
-
-    // MARK: - Window Animation
-
-    private func animateWindow(
-        to targetFrame: NSRect
-    ) {
         guard let window else {
             return
         }
 
+        let screen = activeScreen ?? resolvedScreen()
+
+        animationGeneration += 1
+
+        window.alphaValue = 1
+        state.visibility.visibility = .compact
+
+        DispatchQueue.main.async {
+
+            self.state.visibility.visibility = .expanded
+        }
+        
+        print(state.visibility.visibility)
+        window.orderFrontRegardless()
+        print("After:", state.visibility.visibility)
+
         NSAnimationContext.runAnimationGroup { context in
-
-            context.duration =
-                Interaction.animationDuration
-
-            context.timingFunction =
-                CAMediaTimingFunction(
-                    name: .easeInEaseOut
-                )
-
-            context.allowsImplicitAnimation = true
+            context.duration = 0.20
+            context.timingFunction = CAMediaTimingFunction(
+                name: .easeOut
+            )
 
             window.animator().setFrame(
-                targetFrame,
+                NotchGeometry.expandedFrame(on: screen),
                 display: true
             )
-        } completionHandler: { [weak self] in
-            guard let self else {
+        } completionHandler: { [weak window] in
+            
+            guard let window else {
                 return
             }
 
-            // Immediately refresh mouse tracking after the
-            // panel changes between hidden, compact and expanded.
-            self.state.mouse.attach(
-                to: window
+            window.alphaValue = 1
+        }
+    }
+
+    // MARK: - Compact
+
+    func showCompact() {
+        guard let window else {
+            return
+        }
+
+        let screen = activeScreen ?? resolvedScreen()
+
+        animationGeneration += 1
+
+        state.visibility.visibility = .compact
+
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0.18
+            context.timingFunction = CAMediaTimingFunction(
+                name: .easeOut
+            )
+
+            window.animator().setFrame(
+                NotchGeometry.compactFrame(on: screen),
+                display: true
             )
         }
     }
 
-    // MARK: - Cleanup
+    // MARK: - Hide
 
-    func closeIsland() {
+    func hideIsland() {
+        guard let window,
+              window.isVisible else {
+            state.visibility.visibility = .hidden
+            return
+        }
 
-        state.mouse.stopMonitoring()
+        animationGeneration += 1
 
-        window?.orderOut(nil)
-        window?.close()
+        let screen = activeScreen ?? resolvedScreen()
 
-        window = nil
-        activeScreen = nil
+        state.visibility.visibility = .hidden
+
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0.14
+            context.timingFunction = CAMediaTimingFunction(
+                name: .easeIn
+            )
+
+            window.animator().setFrame(
+                NotchGeometry.hiddenFrame(on: screen),
+                display: true
+            )
+
+            window.animator().alphaValue = 0
+        } completionHandler: { [weak window] in
+            
+            guard let window else {
+                return
+            }
+
+            window.orderOut(nil)
+            window.alphaValue = 1
+        }
+    }
+
+    // MARK: - Screen
+
+    private func resolvedScreen() -> NSScreen {
+        let mouseLocation = NSEvent.mouseLocation
+
+        return NSScreen.screens.first {
+            $0.frame.contains(mouseLocation)
+        } ?? NSScreen.main
+        ?? NSScreen.screens[0]
     }
 }

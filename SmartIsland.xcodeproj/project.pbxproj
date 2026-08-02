@@ -46,6 +46,22 @@
 		B66A25AF30024CAE0002DA31 /* MediaKeyServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25AE30024CA60002DA31 /* MediaKeyServices.swift */; };
 		B66A25B1300259040002DA31 /* LiveMediaState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25B0300258FC0002DA31 /* LiveMediaState.swift */; };
 		B66A25B3300259230002DA31 /* LiveMediaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66A25B2300259160002DA31 /* LiveMediaService.swift */; };
+		B67694FD301654D6000AB840 /* IslandShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = B67694FC301654D1000AB840 /* IslandShape.swift */; };
+		B676950230167239000AB840 /* Tile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B676950130167236000AB840 /* Tile.swift */; };
+		B67695043016727C000AB840 /* Game2048Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B676950330167271000AB840 /* Game2048Engine.swift */; };
+		B6769506301672CD000AB840 /* Game2048View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6769505301672C3000AB840 /* Game2048View.swift */; };
+		B683CBC4301EE75F006F5917 /* GamesState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBC3301EE758006F5917 /* GamesState.swift */; };
+		B683CBC6301EE8B5006F5917 /* FlappyBirdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBC5301EE8AB006F5917 /* FlappyBirdView.swift */; };
+		B683CBC8301EE8BE006F5917 /* FlappyEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBC7301EE8B8006F5917 /* FlappyEngine.swift */; };
+		B683CBCA301EE8C6006F5917 /* Bird.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBC9301EE8C2006F5917 /* Bird.swift */; };
+		B683CBCC301EE8CC006F5917 /* Pipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBCB301EE8C9006F5917 /* Pipe.swift */; };
+		B6878B6F3013C4BF00C7BFE7 /* MediaRemoteBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B6E3013C49D00C7BFE7 /* MediaRemoteBridge.swift */; };
+		B6878B703013C4DD00C7BFE7 /* MediaRemoteBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = B6878B6D3013C47D00C7BFE7 /* MediaRemoteBridge.mm */; };
+		B6878B733013C78900C7BFE7 /* GamesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B723013C78500C7BFE7 /* GamesView.swift */; };
+		B6878B783013C7F300C7BFE7 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B773013C7EF00C7BFE7 /* Game.swift */; };
+		B6878B7A3013C88F00C7BFE7 /* GameCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B793013C88900C7BFE7 /* GameCard.swift */; };
+		B6C1B9B93012709B00734157 /* WorkSpaceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6C1B9B83012708F00734157 /* WorkSpaceCard.swift */; };
+		B6C1B9BB3012717400734157 /* CalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6C1B9BA3012716E00734157 /* CalculatorView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -108,6 +124,23 @@
 		B66A25AE30024CA60002DA31 /* MediaKeyServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaKeyServices.swift; sourceTree = "<group>"; };
 		B66A25B0300258FC0002DA31 /* LiveMediaState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMediaState.swift; sourceTree = "<group>"; };
 		B66A25B2300259160002DA31 /* LiveMediaService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMediaService.swift; sourceTree = "<group>"; };
+		B67694FC301654D1000AB840 /* IslandShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandShape.swift; sourceTree = "<group>"; };
+		B676950130167236000AB840 /* Tile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tile.swift; sourceTree = "<group>"; };
+		B676950330167271000AB840 /* Game2048Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game2048Engine.swift; sourceTree = "<group>"; };
+		B6769505301672C3000AB840 /* Game2048View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game2048View.swift; sourceTree = "<group>"; };
+		B683CBC3301EE758006F5917 /* GamesState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesState.swift; sourceTree = "<group>"; };
+		B683CBC5301EE8AB006F5917 /* FlappyBirdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlappyBirdView.swift; sourceTree = "<group>"; };
+		B683CBC7301EE8B8006F5917 /* FlappyEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlappyEngine.swift; sourceTree = "<group>"; };
+		B683CBC9301EE8C2006F5917 /* Bird.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bird.swift; sourceTree = "<group>"; };
+		B683CBCB301EE8C9006F5917 /* Pipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pipe.swift; sourceTree = "<group>"; };
+		B6878B6C3013C46200C7BFE7 /* MediaRemoteBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemoteBridge.h; sourceTree = "<group>"; };
+		B6878B6D3013C47D00C7BFE7 /* MediaRemoteBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = MediaRemoteBridge.mm; sourceTree = "<group>"; };
+		B6878B6E3013C49D00C7BFE7 /* MediaRemoteBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaRemoteBridge.swift; sourceTree = "<group>"; };
+		B6878B723013C78500C7BFE7 /* GamesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesView.swift; sourceTree = "<group>"; };
+		B6878B773013C7EF00C7BFE7 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		B6878B793013C88900C7BFE7 /* GameCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCard.swift; sourceTree = "<group>"; };
+		B6C1B9B83012708F00734157 /* WorkSpaceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkSpaceCard.swift; sourceTree = "<group>"; };
+		B6C1B9BA3012716E00734157 /* CalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -151,6 +184,7 @@
 		B6048C223001675D0053B42E = {
 			isa = PBXGroup;
 			children = (
+				B6878B6B3013C43D00C7BFE7 /* Bridge */,
 				B66A259530021DD80002DA31 /* SmartIslandIcons.swift */,
 				B6048C5C30016A600053B42E /* App */,
 				B6048C7230016FD70053B42E /* Core */,
@@ -202,6 +236,7 @@
 		B6048C5830016A3C0053B42E /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				B6878B713013C77C00C7BFE7 /* Games */,
 				B66A25AB300248A20002DA31 /* AI */,
 				B66A2598300226BB0002DA31 /* Home */,
 				B66A259030021B840002DA31 /* PixelPet */,
@@ -327,6 +362,7 @@
 		B6048C6530016AC50053B42E /* Island */ = {
 			isa = PBXGroup;
 			children = (
+				B67694FC301654D1000AB840 /* IslandShape.swift */,
 				B6048C78300171350053B42E /* IslandRootView.swift */,
 				B6048C303001675D0053B42E /* ContentView.swift */,
 			);
@@ -359,6 +395,52 @@
 			path = Constants;
 			sourceTree = "<group>";
 		};
+		B615E166301E4A4F001A2D6A /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				B683CBC3301EE758006F5917 /* GamesState.swift */,
+				B6878B773013C7EF00C7BFE7 /* Game.swift */,
+				B6878B723013C78500C7BFE7 /* GamesView.swift */,
+				B6878B793013C88900C7BFE7 /* GameCard.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		B615E167301E4A59001A2D6A /* 2048 */ = {
+			isa = PBXGroup;
+			children = (
+				B6769505301672C3000AB840 /* Game2048View.swift */,
+				B676950330167271000AB840 /* Game2048Engine.swift */,
+				B676950130167236000AB840 /* Tile.swift */,
+			);
+			path = 2048;
+			sourceTree = "<group>";
+		};
+		B615E168301E4A63001A2D6A /* Snake */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Snake;
+			sourceTree = "<group>";
+		};
+		B615E169301E4A6A001A2D6A /* Flappy Bird */ = {
+			isa = PBXGroup;
+			children = (
+				B683CBCB301EE8C9006F5917 /* Pipe.swift */,
+				B683CBC9301EE8C2006F5917 /* Bird.swift */,
+				B683CBC7301EE8B8006F5917 /* FlappyEngine.swift */,
+				B683CBC5301EE8AB006F5917 /* FlappyBirdView.swift */,
+			);
+			path = "Flappy Bird";
+			sourceTree = "<group>";
+		};
+		B615E16A301E4A7B001A2D6A /* Tetris */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Tetris;
+			sourceTree = "<group>";
+		};
 		B66A259030021B840002DA31 /* PixelPet */ = {
 			isa = PBXGroup;
 			children = (
@@ -370,6 +452,8 @@
 		B66A2598300226BB0002DA31 /* Home */ = {
 			isa = PBXGroup;
 			children = (
+				B6C1B9BA3012716E00734157 /* CalculatorView.swift */,
+				B6C1B9B83012708F00734157 /* WorkSpaceCard.swift */,
 				B66A25A73002417D0002DA31 /* WorkspacePageView.swift */,
 				B66A25A5300235490002DA31 /* MacPageDots.swift */,
 				B66A25A3300226FC0002DA31 /* PixelPet.swift */,
@@ -388,6 +472,28 @@
 				B66A25AC300248A80002DA31 /* AIWorkspaceView.swift */,
 			);
 			path = AI;
+			sourceTree = "<group>";
+		};
+		B6878B6B3013C43D00C7BFE7 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				B6878B6E3013C49D00C7BFE7 /* MediaRemoteBridge.swift */,
+				B6878B6D3013C47D00C7BFE7 /* MediaRemoteBridge.mm */,
+				B6878B6C3013C46200C7BFE7 /* MediaRemoteBridge.h */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		B6878B713013C77C00C7BFE7 /* Games */ = {
+			isa = PBXGroup;
+			children = (
+				B615E16A301E4A7B001A2D6A /* Tetris */,
+				B615E169301E4A6A001A2D6A /* Flappy Bird */,
+				B615E168301E4A63001A2D6A /* Snake */,
+				B615E167301E4A59001A2D6A /* 2048 */,
+				B615E166301E4A4F001A2D6A /* Common */,
+			);
+			path = Games;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -535,18 +641,26 @@
 				B66A25B3300259230002DA31 /* LiveMediaService.swift in Sources */,
 				B66A25A8300241860002DA31 /* WorkspacePageView.swift in Sources */,
 				B6048C7130016F130053B42E /* IslandController.swift in Sources */,
+				B6878B783013C7F300C7BFE7 /* Game.swift in Sources */,
 				B66A259A300226CA0002DA31 /* HomeView.swift in Sources */,
 				B6048C6D30016DDE0053B42E /* SmartIslandState.swift in Sources */,
 				B6048C6F30016EB60053B42E /* IslandVisibilityState.swift in Sources */,
 				B6048C9430018F250053B42E /* NotificationPanel.swift in Sources */,
+				B6878B733013C78900C7BFE7 /* GamesView.swift in Sources */,
 				B66A25AF30024CAE0002DA31 /* MediaKeyServices.swift in Sources */,
 				B6048C8830017FA00053B42E /* NotificationCard.swift in Sources */,
+				B6769506301672CD000AB840 /* Game2048View.swift in Sources */,
 				B66A25A4300230A40002DA31 /* PixelPet.swift in Sources */,
+				B676950230167239000AB840 /* Tile.swift in Sources */,
 				B6048C313001675D0053B42E /* ContentView.swift in Sources */,
+				B683CBCC301EE8CC006F5917 /* Pipe.swift in Sources */,
 				B6048C8630017F0D0053B42E /* MediaCard.swift in Sources */,
 				B6048C7F300175CD0053B42E /* TopBarView.swift in Sources */,
 				B6048C6930016D170053B42E /* WindowManager.swift in Sources */,
+				B6C1B9B93012709B00734157 /* WorkSpaceCard.swift in Sources */,
+				B683CBC8301EE8BE006F5917 /* FlappyEngine.swift in Sources */,
 				B6048C8C300181350053B42E /* WeatherCard.swift in Sources */,
+				B6878B7A3013C88F00C7BFE7 /* GameCard.swift in Sources */,
 				B66A258B30021B0E0002DA31 /* SlidePlaceHolderView.swift in Sources */,
 				B66A25A0300226EB0002DA31 /* ShortCutBar.swift in Sources */,
 				B66A258530021A740002DA31 /* FirstWindowView.swift in Sources */,
@@ -556,18 +670,26 @@
 				B6048C6730016CC20053B42E /* NavigationState.swift in Sources */,
 				B66A25AA300247890002DA31 /* SmartIslandTheme.swift in Sources */,
 				B6048C6B30016D7D0053B42E /* AppDelegate.swift in Sources */,
+				B67695043016727C000AB840 /* Game2048Engine.swift in Sources */,
 				B66A25A6300235510002DA31 /* MacPageDots.swift in Sources */,
+				B683CBCA301EE8C6006F5917 /* Bird.swift in Sources */,
 				B6048C7D300174820053B42E /* MouseTrackingService.swift in Sources */,
 				B66A25AD300248B30002DA31 /* AIWorkspaceView.swift in Sources */,
+				B6878B6F3013C4BF00C7BFE7 /* MediaRemoteBridge.swift in Sources */,
 				B6048C2F3001675D0053B42E /* SmartIslandApp.swift in Sources */,
 				B6048C92300185820053B42E /* SlideContainerView.swift in Sources */,
+				B67694FD301654D6000AB840 /* IslandShape.swift in Sources */,
 				B66A258D30021B280002DA31 /* NotificationPanelView.swift in Sources */,
 				B6048C77300170BF0053B42E /* IslandLayout.swift in Sources */,
 				B6048C90300183770053B42E /* UtilityPanel.swift in Sources */,
 				B66A258930021AE70002DA31 /* MediaPlaceHolderView.swift in Sources */,
 				B6048C793001713E0053B42E /* IslandRootView.swift in Sources */,
 				B6048C7B300172DD0053B42E /* NotchGeometry.swift in Sources */,
+				B6C1B9BB3012717400734157 /* CalculatorView.swift in Sources */,
+				B683CBC4301EE75F006F5917 /* GamesState.swift in Sources */,
 				B6048C763001707B0053B42E /* IslandPanel.swift in Sources */,
+				B6878B703013C4DD00C7BFE7 /* MediaRemoteBridge.mm in Sources */,
+				B683CBC6301EE8B5006F5917 /* FlappyBirdView.swift in Sources */,
 				B66A25B1300259040002DA31 /* LiveMediaState.swift in Sources */,
 				B66A259230021B970002DA31 /* PixelPetCardView.swift in Sources */,
 			);

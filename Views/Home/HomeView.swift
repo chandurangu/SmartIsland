@@ -41,8 +41,10 @@ struct HomeView: View {
                 navigation: navigation
             )
             .frame(
-                maxWidth: .infinity,
-                maxHeight: .infinity
+                maxWidth: .infinity
+            )
+            .frame(
+                height: IslandLayout.mediaCardHeight
             )
 
             // Navigation is drawn by IslandRootView.

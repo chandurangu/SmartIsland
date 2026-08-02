@@ -9,4 +9,7 @@ final class SmartIslandState: ObservableObject {
 
     let mouse = MouseTrackingService()
 
+    // MARK: - Games
+
+    let game2048Engine = Game2048Engine()
 }
