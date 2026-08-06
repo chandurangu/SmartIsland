@@ -55,11 +55,22 @@
 		B683CBC8301EE8BE006F5917 /* FlappyEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBC7301EE8B8006F5917 /* FlappyEngine.swift */; };
 		B683CBCA301EE8C6006F5917 /* Bird.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBC9301EE8C2006F5917 /* Bird.swift */; };
 		B683CBCC301EE8CC006F5917 /* Pipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBCB301EE8C9006F5917 /* Pipe.swift */; };
+		B683CBD2301F0183006F5917 /* CyberSky.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBD1301F0178006F5917 /* CyberSky.swift */; };
+		B683CBD4301F018E006F5917 /* CyberStars.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBD3301F0186006F5917 /* CyberStars.swift */; };
+		B683CBD6301F0196006F5917 /* CyberMoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBD5301F0192006F5917 /* CyberMoon.swift */; };
+		B683CBD8301F01A0006F5917 /* CyberSkyline.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBD7301F0199006F5917 /* CyberSkyline.swift */; };
+		B683CBDA301F01AB006F5917 /* CyberBuildings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBD9301F01A4006F5917 /* CyberBuildings.swift */; };
+		B683CBDC301F01B3006F5917 /* CyberGround.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBDB301F01AF006F5917 /* CyberGround.swift */; };
+		B683CBDE301F0319006F5917 /* CyberWorld.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBDD301F0314006F5917 /* CyberWorld.swift */; };
+		B683CBE0301F0690006F5917 /* StaticCyberWorld.swift in Sources */ = {isa = PBXBuildFile; fileRef = B683CBDF301F0688006F5917 /* StaticCyberWorld.swift */; };
 		B6878B6F3013C4BF00C7BFE7 /* MediaRemoteBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B6E3013C49D00C7BFE7 /* MediaRemoteBridge.swift */; };
 		B6878B703013C4DD00C7BFE7 /* MediaRemoteBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = B6878B6D3013C47D00C7BFE7 /* MediaRemoteBridge.mm */; };
 		B6878B733013C78900C7BFE7 /* GamesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B723013C78500C7BFE7 /* GamesView.swift */; };
 		B6878B783013C7F300C7BFE7 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B773013C7EF00C7BFE7 /* Game.swift */; };
 		B6878B7A3013C88F00C7BFE7 /* GameCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6878B793013C88900C7BFE7 /* GameCard.swift */; };
+		B6B93BFB30248AE40038A722 /* WebCamManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B93BF830248AAB0038A722 /* WebCamManager.swift */; };
+		B6B93BFC30248AF20038A722 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B93BF930248AB40038A722 /* CameraPreview.swift */; };
+		B6B93BFD30248AFE0038A722 /* WebCamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B93BFA30248ABF0038A722 /* WebCamView.swift */; };
 		B6C1B9B93012709B00734157 /* WorkSpaceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6C1B9B83012708F00734157 /* WorkSpaceCard.swift */; };
 		B6C1B9BB3012717400734157 /* CalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6C1B9BA3012716E00734157 /* CalculatorView.swift */; };
 /* End PBXBuildFile section */
@@ -133,12 +144,23 @@
 		B683CBC7301EE8B8006F5917 /* FlappyEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlappyEngine.swift; sourceTree = "<group>"; };
 		B683CBC9301EE8C2006F5917 /* Bird.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bird.swift; sourceTree = "<group>"; };
 		B683CBCB301EE8C9006F5917 /* Pipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pipe.swift; sourceTree = "<group>"; };
+		B683CBD1301F0178006F5917 /* CyberSky.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberSky.swift; sourceTree = "<group>"; };
+		B683CBD3301F0186006F5917 /* CyberStars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberStars.swift; sourceTree = "<group>"; };
+		B683CBD5301F0192006F5917 /* CyberMoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberMoon.swift; sourceTree = "<group>"; };
+		B683CBD7301F0199006F5917 /* CyberSkyline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberSkyline.swift; sourceTree = "<group>"; };
+		B683CBD9301F01A4006F5917 /* CyberBuildings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberBuildings.swift; sourceTree = "<group>"; };
+		B683CBDB301F01AF006F5917 /* CyberGround.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberGround.swift; sourceTree = "<group>"; };
+		B683CBDD301F0314006F5917 /* CyberWorld.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CyberWorld.swift; sourceTree = "<group>"; };
+		B683CBDF301F0688006F5917 /* StaticCyberWorld.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaticCyberWorld.swift; sourceTree = "<group>"; };
 		B6878B6C3013C46200C7BFE7 /* MediaRemoteBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemoteBridge.h; sourceTree = "<group>"; };
 		B6878B6D3013C47D00C7BFE7 /* MediaRemoteBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = MediaRemoteBridge.mm; sourceTree = "<group>"; };
 		B6878B6E3013C49D00C7BFE7 /* MediaRemoteBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaRemoteBridge.swift; sourceTree = "<group>"; };
 		B6878B723013C78500C7BFE7 /* GamesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesView.swift; sourceTree = "<group>"; };
 		B6878B773013C7EF00C7BFE7 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
 		B6878B793013C88900C7BFE7 /* GameCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCard.swift; sourceTree = "<group>"; };
+		B6B93BF830248AAB0038A722 /* WebCamManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebCamManager.swift; sourceTree = "<group>"; };
+		B6B93BF930248AB40038A722 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		B6B93BFA30248ABF0038A722 /* WebCamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebCamView.swift; sourceTree = "<group>"; };
 		B6C1B9B83012708F00734157 /* WorkSpaceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkSpaceCard.swift; sourceTree = "<group>"; };
 		B6C1B9BA3012716E00734157 /* CalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -184,6 +206,7 @@
 		B6048C223001675D0053B42E = {
 			isa = PBXGroup;
 			children = (
+				B6B93BF630248A980038A722 /* Features */,
 				B6878B6B3013C43D00C7BFE7 /* Bridge */,
 				B66A259530021DD80002DA31 /* SmartIslandIcons.swift */,
 				B6048C5C30016A600053B42E /* App */,
@@ -474,6 +497,29 @@
 			path = AI;
 			sourceTree = "<group>";
 		};
+		B683CBCF301F0146006F5917 /* Cyber Flight */ = {
+			isa = PBXGroup;
+			children = (
+				B683CBD0301F0165006F5917 /* Background */,
+			);
+			path = "Cyber Flight";
+			sourceTree = "<group>";
+		};
+		B683CBD0301F0165006F5917 /* Background */ = {
+			isa = PBXGroup;
+			children = (
+				B683CBDF301F0688006F5917 /* StaticCyberWorld.swift */,
+				B683CBDD301F0314006F5917 /* CyberWorld.swift */,
+				B683CBDB301F01AF006F5917 /* CyberGround.swift */,
+				B683CBD9301F01A4006F5917 /* CyberBuildings.swift */,
+				B683CBD7301F0199006F5917 /* CyberSkyline.swift */,
+				B683CBD5301F0192006F5917 /* CyberMoon.swift */,
+				B683CBD3301F0186006F5917 /* CyberStars.swift */,
+				B683CBD1301F0178006F5917 /* CyberSky.swift */,
+			);
+			path = Background;
+			sourceTree = "<group>";
+		};
 		B6878B6B3013C43D00C7BFE7 /* Bridge */ = {
 			isa = PBXGroup;
 			children = (
@@ -487,6 +533,7 @@
 		B6878B713013C77C00C7BFE7 /* Games */ = {
 			isa = PBXGroup;
 			children = (
+				B683CBCF301F0146006F5917 /* Cyber Flight */,
 				B615E16A301E4A7B001A2D6A /* Tetris */,
 				B615E169301E4A6A001A2D6A /* Flappy Bird */,
 				B615E168301E4A63001A2D6A /* Snake */,
@@ -494,6 +541,24 @@
 				B615E166301E4A4F001A2D6A /* Common */,
 			);
 			path = Games;
+			sourceTree = "<group>";
+		};
+		B6B93BF630248A980038A722 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				B6B93BF730248AA30038A722 /* WebCam */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		B6B93BF730248AA30038A722 /* WebCam */ = {
+			isa = PBXGroup;
+			children = (
+				B6B93BFA30248ABF0038A722 /* WebCamView.swift */,
+				B6B93BF930248AB40038A722 /* CameraPreview.swift */,
+				B6B93BF830248AAB0038A722 /* WebCamManager.swift */,
+			);
+			path = WebCam;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -656,23 +721,29 @@
 				B683CBCC301EE8CC006F5917 /* Pipe.swift in Sources */,
 				B6048C8630017F0D0053B42E /* MediaCard.swift in Sources */,
 				B6048C7F300175CD0053B42E /* TopBarView.swift in Sources */,
+				B6B93BFB30248AE40038A722 /* WebCamManager.swift in Sources */,
 				B6048C6930016D170053B42E /* WindowManager.swift in Sources */,
 				B6C1B9B93012709B00734157 /* WorkSpaceCard.swift in Sources */,
 				B683CBC8301EE8BE006F5917 /* FlappyEngine.swift in Sources */,
 				B6048C8C300181350053B42E /* WeatherCard.swift in Sources */,
 				B6878B7A3013C88F00C7BFE7 /* GameCard.swift in Sources */,
 				B66A258B30021B0E0002DA31 /* SlidePlaceHolderView.swift in Sources */,
+				B6B93BFC30248AF20038A722 /* CameraPreview.swift in Sources */,
 				B66A25A0300226EB0002DA31 /* ShortCutBar.swift in Sources */,
 				B66A258530021A740002DA31 /* FirstWindowView.swift in Sources */,
 				B66A259730021E980002DA31 /* SmartIslandIcons.swift in Sources */,
 				B6048C823001783E0053B42E /* Interaction.swift in Sources */,
 				B66A259E300226E10002DA31 /* WorkspaceNavigation.swift in Sources */,
+				B683CBD2301F0183006F5917 /* CyberSky.swift in Sources */,
 				B6048C6730016CC20053B42E /* NavigationState.swift in Sources */,
 				B66A25AA300247890002DA31 /* SmartIslandTheme.swift in Sources */,
+				B683CBDE301F0319006F5917 /* CyberWorld.swift in Sources */,
 				B6048C6B30016D7D0053B42E /* AppDelegate.swift in Sources */,
 				B67695043016727C000AB840 /* Game2048Engine.swift in Sources */,
 				B66A25A6300235510002DA31 /* MacPageDots.swift in Sources */,
+				B683CBD4301F018E006F5917 /* CyberStars.swift in Sources */,
 				B683CBCA301EE8C6006F5917 /* Bird.swift in Sources */,
+				B683CBDA301F01AB006F5917 /* CyberBuildings.swift in Sources */,
 				B6048C7D300174820053B42E /* MouseTrackingService.swift in Sources */,
 				B66A25AD300248B30002DA31 /* AIWorkspaceView.swift in Sources */,
 				B6878B6F3013C4BF00C7BFE7 /* MediaRemoteBridge.swift in Sources */,
@@ -683,15 +754,20 @@
 				B6048C77300170BF0053B42E /* IslandLayout.swift in Sources */,
 				B6048C90300183770053B42E /* UtilityPanel.swift in Sources */,
 				B66A258930021AE70002DA31 /* MediaPlaceHolderView.swift in Sources */,
+				B683CBD6301F0196006F5917 /* CyberMoon.swift in Sources */,
 				B6048C793001713E0053B42E /* IslandRootView.swift in Sources */,
+				B683CBD8301F01A0006F5917 /* CyberSkyline.swift in Sources */,
 				B6048C7B300172DD0053B42E /* NotchGeometry.swift in Sources */,
 				B6C1B9BB3012717400734157 /* CalculatorView.swift in Sources */,
 				B683CBC4301EE75F006F5917 /* GamesState.swift in Sources */,
 				B6048C763001707B0053B42E /* IslandPanel.swift in Sources */,
 				B6878B703013C4DD00C7BFE7 /* MediaRemoteBridge.mm in Sources */,
 				B683CBC6301EE8B5006F5917 /* FlappyBirdView.swift in Sources */,
+				B6B93BFD30248AFE0038A722 /* WebCamView.swift in Sources */,
 				B66A25B1300259040002DA31 /* LiveMediaState.swift in Sources */,
 				B66A259230021B970002DA31 /* PixelPetCardView.swift in Sources */,
+				B683CBE0301F0690006F5917 /* StaticCyberWorld.swift in Sources */,
+				B683CBDC301F01B3006F5917 /* CyberGround.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -854,11 +930,11 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = USWRU82K63;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SmartIsland uses your camera to provide a live webcam preview inside the island.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -886,11 +962,11 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = USWRU82K63;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SmartIsland uses your camera to provide a live webcam preview inside the island.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

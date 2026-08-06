@@ -15,6 +15,10 @@ final class LiveMediaState: ObservableObject {
         "Play something from your Mac"
 
     @Published private(set) var appName = ""
+    
+    @Published private(set) var bundleIdentifier = ""
+
+    @Published private(set) var source: MediaSource = .none
 
     @Published private(set) var isPlaying = false
 
@@ -54,8 +58,9 @@ final class LiveMediaState: ObservableObject {
         }
 
         isMonitoring = true
+        
 
-        refresh()
+    // refresh()
 
         let metadataTimer = Timer(
             timeInterval: 2.0,
@@ -138,6 +143,9 @@ final class LiveMediaState: ObservableObject {
             position + 0.20,
             duration
         )
+        if Int(position) % 5 == 0 {
+            refresh()
+        }
     }
 
     // MARK: - Refresh
@@ -176,6 +184,10 @@ final class LiveMediaState: ObservableObject {
         title = media.title
         artist = media.artist
         appName = media.appName
+
+        bundleIdentifier = media.bundleIdentifier
+        source = media.source
+
         duration = media.duration
 
         /*

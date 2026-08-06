@@ -3,23 +3,52 @@ import Foundation
 
 // MARK: - Media Information
 
+// MARK: - Media Source
+
+enum MediaSource: String, Sendable {
+
+    case spotify
+    case appleMusic
+    case safari
+    case none
+}
+
+// MARK: - Media Information
+
 struct LiveMediaInfo: Sendable {
 
     let title: String
+
     let artist: String
+
     let appName: String
+
+    let bundleIdentifier: String
+
+    let source: MediaSource
 
     let isPlaying: Bool
 
     let position: Double
+
     let duration: Double
 
     static let empty = LiveMediaInfo(
+
         title: "Nothing Playing",
+
         artist: "Play something from your Mac",
+
         appName: "",
+
+        bundleIdentifier: "",
+
+        source: .none,
+
         isPlaying: false,
+
         position: 0,
+
         duration: 0
     )
 }
@@ -67,54 +96,9 @@ final class LiveMediaService: @unchecked Sendable {
     
 // MARK: - Source Selection
 
-    private func fetchCurrentMediaSynchronously()
-        -> LiveMediaInfo {
-
-        let spotify = readSpotify()
-        let appleMusic = readAppleMusic()
-
-        let safari: LiveMediaInfo?
-
-        if safariPollingEnabled {
-            safari = readSafariMedia()
-        } else {
-            safari = nil
-        }
-
-        // First prefer an actively playing source.
-
-        if let spotify,
-           spotify.isPlaying {
-            return spotify
-        }
-
-        if let appleMusic,
-           appleMusic.isPlaying {
-            return appleMusic
-        }
-
-        if let safari,
-           safari.isPlaying {
-            return safari
-        }
-
-        // If nothing is playing, preserve paused metadata.
-
-        if let spotify {
-            return spotify
-        }
-
-        if let appleMusic {
-            return appleMusic
-        }
-
-        if let safari {
-            return safari
-        }
-
+    private func fetchCurrentMediaSynchronously() -> LiveMediaInfo {
         return .empty
     }
-
     // MARK: - Spotify
 
     private func readSpotify() -> LiveMediaInfo? {
@@ -176,6 +160,8 @@ final class LiveMediaService: @unchecked Sendable {
             title: cleaned(parts[0]),
             artist: cleaned(parts[1]),
             appName: "Spotify",
+            bundleIdentifier: "com.spotify.client",
+            source: .spotify,
             isPlaying:
                 stateText == "playing" ||
                 stateText.contains("playing"),
@@ -240,6 +226,8 @@ final class LiveMediaService: @unchecked Sendable {
             title: cleaned(parts[0]),
             artist: cleaned(parts[1]),
             appName: "Apple Music",
+            bundleIdentifier: "com.apple.Music",
+            source: .appleMusic,
             isPlaying:
                 stateText == "playing" ||
                 stateText.contains("playing"),
@@ -370,9 +358,10 @@ final class LiveMediaService: @unchecked Sendable {
             title: cleaned(parts[0]),
             artist: cleaned(parts[1]),
             appName: "Safari",
+            bundleIdentifier: "com.apple.Safari",
+            source: .safari,
             isPlaying:
-                cleaned(parts[2]).lowercased()
-                == "playing",
+                cleaned(parts[2]).lowercased() == "playing",
             position: Double(cleaned(parts[3])) ?? 0,
             duration: Double(cleaned(parts[4])) ?? 0
         )

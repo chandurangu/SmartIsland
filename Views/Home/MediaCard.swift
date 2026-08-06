@@ -162,11 +162,14 @@ struct MediaCard: View {
                     )
                     .lineLimit(1)
 
-                Text(mediaSubtitle)
-                    .font(.system(size: 11))
-                    .foregroundStyle(
-                        .white.opacity(0.4)
-                    )
+                HStack(spacing: 5) {
+
+                    appIcon
+
+                    Text(mediaSubtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                     .lineLimit(1)
 
                 progressSection
@@ -350,12 +353,7 @@ struct MediaCard: View {
             mediaContent
 
         case .webcam:
-            toolPage(
-                title: "Webcam",
-                subtitle:
-                    "Camera preview will appear here",
-                icon: "video.fill"
-            )
+            WebcamView()
 
         case .calculator:
             CalculatorView()
@@ -551,6 +549,42 @@ struct MediaCard: View {
             deadline: .now() + delay
         ) {
             media.refresh()
+        }
+    }
+    @ViewBuilder
+    private var appIcon: some View {
+
+        switch media.source {
+
+        case .spotify:
+
+            Image("spotify")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 14, height: 14)
+
+        case .appleMusic:
+
+            Image("applemusic")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 14, height: 14)
+
+        case .safari:
+
+            Image(systemName: "safari")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 14, height: 14)
+                .foregroundStyle(.white)
+
+        case .none:
+
+            Image(systemName: "music.note")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 14, height: 14)
+                .foregroundStyle(.white.opacity(0.8))
         }
     }
 }

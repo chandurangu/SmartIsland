@@ -13,7 +13,6 @@ struct GamesView: View {
 
     init(onSelect: @escaping (Game) -> Void) {
         self.onSelect = onSelect
-        print("GamesView CREATED")
     }
     
     var body: some View {
@@ -79,15 +78,21 @@ struct GamesView: View {
                             GameCard(game: game) {
                                 
                                 switch game {
-                                    
+
                                 case .game2048:
-                                    
+
                                     withAnimation(.spring()) {
                                         state.screen = .game2048
                                     }
-                                    
+
+                                case .flappyBird:
+
+                                    withAnimation(.spring()) {
+                                        state.screen = .flappyBird
+                                    }
+
                                 default:
-                                    
+
                                     onSelect(game)
                                 }
                             }
@@ -114,6 +119,26 @@ struct GamesView: View {
                             }
                         },
                         engine: state.game2048Engine
+                    )
+                }
+                .frame(
+                    maxWidth: .infinity,
+                    maxHeight: .infinity,
+                    alignment: .center
+                )
+                .transition(.move(edge: .trailing))
+                
+            case .flappyBird:
+
+                VStack {
+
+                    FlappyBirdView(
+                        onBack: {
+                            withAnimation(.spring()) {
+                                state.screen = .library
+                            }
+                        },
+                        engine: state.flappyEngine
                     )
                 }
                 .frame(
