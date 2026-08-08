@@ -32,6 +32,8 @@ struct LiveMediaInfo: Sendable {
     let position: Double
 
     let duration: Double
+    
+    let artworkURL: String
 
     static let empty = LiveMediaInfo(
 
@@ -49,7 +51,9 @@ struct LiveMediaInfo: Sendable {
 
         position: 0,
 
-        duration: 0
+        duration: 0,
+        
+        artworkURL: ""
     )
 }
 
@@ -94,16 +98,87 @@ final class LiveMediaService: @unchecked Sendable {
         }
     }
     
+    // MARK: - Seek
+
+    func seek(
+        to position: Double,
+        source: MediaSource
+    ) {
+
+        guard position.isFinite,
+              position >= 0
+        else {
+            return
+        }
+
+        mediaQueue.async { [weak self] in
+
+            guard let self else {
+                return
+            }
+
+            switch source {
+
+            case .spotify:
+
+                let safePosition = max(position, 0)
+
+                let script = """
+                tell application "Spotify"
+                    try
+                        set player position to \(safePosition)
+                    end try
+                end tell
+                """
+
+                _ = self.executeAppleScript(script)
+
+            case .appleMusic:
+
+                let safePosition = max(position, 0)
+
+                let script = """
+                tell application "Music"
+                    try
+                        set player position to \(safePosition)
+                    end try
+                end tell
+                """
+
+                _ = self.executeAppleScript(script)
+
+            case .safari, .none:
+                break
+            }
+        }
+    }
+    
 // MARK: - Source Selection
 
     private func fetchCurrentMediaSynchronously() -> LiveMediaInfo {
+
+        // 1. Spotify
+        if let spotify = readSpotify() {
+            return spotify
+        }
+
+        // 2. Apple Music
+        if let appleMusic = readAppleMusic() {
+            return appleMusic
+        }
+
+        // 3. Safari
+        if safariPollingEnabled,
+           let safari = readSafariMedia() {
+            return safari
+        }
+
+        // 4. Nothing currently available
         return .empty
     }
     // MARK: - Spotify
 
     private func readSpotify() -> LiveMediaInfo? {
-
-        print("READING SPOTIFY...")
 
         guard isApplicationRunning(
             bundleIdentifier: "com.spotify.client"
@@ -124,11 +199,12 @@ final class LiveMediaService: @unchecked Sendable {
                 set trackNameText to name of current track as text
                 set artistNameText to artist of current track as text
                 set albumNameText to album of current track as text
+                set artworkURLText to artwork url of current track as text
                 set playerStateText to player state as text
                 set playerPositionText to player position as text
                 set trackDurationText to duration of current track as text
 
-                return trackNameText & "||" & artistNameText & "||" & albumNameText & "||" & playerStateText & "||" & playerPositionText & "||" & trackDurationText
+                return trackNameText & "||" & artistNameText & "||" & albumNameText & "||" & playerStateText & "||" & playerPositionText & "||" & trackDurationText & "||" & artworkURLText
 
             on error errorMessage number errorNumber
                 return "SCRIPT_ERROR||" & errorNumber & "||" & errorMessage
@@ -149,7 +225,7 @@ final class LiveMediaService: @unchecked Sendable {
 
         let parts = output.components(separatedBy: "||")
 
-        guard parts.count >= 6 else {
+        guard parts.count >= 7 else {
             print("INVALID SPOTIFY OUTPUT: \(output)")
             return nil
         }
@@ -166,7 +242,8 @@ final class LiveMediaService: @unchecked Sendable {
                 stateText == "playing" ||
                 stateText.contains("playing"),
             position: parseNumber(parts[4]),
-            duration: parseNumber(parts[5])
+            duration: parseNumber(parts[5]) / 1000.0,
+            artworkURL: cleaned(parts[6])
         )
     }
     // MARK: - Apple Music
@@ -232,7 +309,8 @@ final class LiveMediaService: @unchecked Sendable {
                 stateText == "playing" ||
                 stateText.contains("playing"),
             position: parseNumber(parts[3]),
-            duration: parseNumber(parts[4])
+            duration: parseNumber(parts[4]),
+            artworkURL: ""
         )
     }
 
@@ -363,7 +441,8 @@ final class LiveMediaService: @unchecked Sendable {
             isPlaying:
                 cleaned(parts[2]).lowercased() == "playing",
             position: Double(cleaned(parts[3])) ?? 0,
-            duration: Double(cleaned(parts[4])) ?? 0
+            duration: Double(cleaned(parts[4])) ?? 0,
+            artworkURL: ""
         )
     }
 
@@ -384,8 +463,6 @@ final class LiveMediaService: @unchecked Sendable {
     ) -> String? {
 
         DispatchQueue.main.sync {
-            
-            print("Main thread:", Thread.isMainThread)
 
             guard let script = NSAppleScript(source: source) else {
                 print("Cannot create script")

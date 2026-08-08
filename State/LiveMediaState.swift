@@ -15,7 +15,7 @@ final class LiveMediaState: ObservableObject {
         "Play something from your Mac"
 
     @Published private(set) var appName = ""
-    
+
     @Published private(set) var bundleIdentifier = ""
 
     @Published private(set) var source: MediaSource = .none
@@ -24,6 +24,7 @@ final class LiveMediaState: ObservableObject {
 
     @Published private(set) var position: Double = 0
     @Published private(set) var duration: Double = 0
+    @Published private(set) var artworkURL = ""
 
     // MARK: - Service
 
@@ -35,10 +36,6 @@ final class LiveMediaState: ObservableObject {
     private var isRefreshing = false
     private var isMonitoring = false
 
-    /*
-     Prevents an old AppleScript response from immediately
-     undoing the play/pause button state.
-     */
     private var ignorePlaybackStateUntil =
         Date.distantPast
 
@@ -52,20 +49,22 @@ final class LiveMediaState: ObservableObject {
     // MARK: - Monitoring
 
     func startMonitoring() {
+
         guard !isMonitoring else {
-            refresh()
             return
         }
 
         isMonitoring = true
-        
 
-    // refresh()
+        // Fetch once when monitoring starts.
+        refresh()
 
+        // Metadata does not need aggressive polling.
         let metadataTimer = Timer(
-            timeInterval: 2.0,
+            timeInterval: 3.0,
             repeats: true
         ) { [weak self] _ in
+
             Task { @MainActor [weak self] in
                 self?.refresh()
             }
@@ -78,10 +77,12 @@ final class LiveMediaState: ObservableObject {
             forMode: .common
         )
 
+        // Local progress animation only.
         let progressTimer = Timer(
-            timeInterval: 0.20,
+            timeInterval: 0.25,
             repeats: true
         ) { [weak self] _ in
+
             Task { @MainActor [weak self] in
                 self?.advanceProgress()
             }
@@ -96,6 +97,7 @@ final class LiveMediaState: ObservableObject {
     }
 
     func stopMonitoring() {
+
         metadataTimer?.invalidate()
         progressTimer?.invalidate()
 
@@ -109,28 +111,34 @@ final class LiveMediaState: ObservableObject {
     // MARK: - Immediate UI Updates
 
     func togglePlayingState() {
+
         isPlaying.toggle()
 
-        /*
-         Give Spotify/Music enough time to update their
-         actual player state before accepting polling data.
-         */
         ignorePlaybackStateUntil =
-        Date().addingTimeInterval(3.0)
+            Date().addingTimeInterval(3.0)
     }
 
     func expectTrackChange() {
-        /*
-         Keep the current UI briefly while next/previous
-         changes tracks.
-         */
+
         ignorePlaybackStateUntil =
             Date().addingTimeInterval(0.8)
+
+        // Ask for the new metadata shortly after
+        // next/previous has been triggered.
+        Task { @MainActor [weak self] in
+
+            try? await Task.sleep(
+                for: .milliseconds(450)
+            )
+
+            self?.refresh()
+        }
     }
 
     // MARK: - Progress
 
     private func advanceProgress() {
+
         guard
             isPlaying,
             duration > 0,
@@ -140,17 +148,15 @@ final class LiveMediaState: ObservableObject {
         }
 
         position = min(
-            position + 0.20,
+            position + 0.25,
             duration
         )
-        if Int(position) % 5 == 0 {
-            refresh()
-        }
     }
 
     // MARK: - Refresh
 
     func refresh() {
+
         guard !isRefreshing else {
             return
         }
@@ -158,12 +164,15 @@ final class LiveMediaState: ObservableObject {
         isRefreshing = true
 
         service.fetchCurrentMedia { [weak self] media in
+
             guard let self else {
                 return
             }
 
             Task { @MainActor in
+
                 self.apply(media)
+
                 self.isRefreshing = false
             }
         }
@@ -172,10 +181,12 @@ final class LiveMediaState: ObservableObject {
     private func apply(
         _ media: LiveMediaInfo
     ) {
+
         if media.title == "Nothing Playing",
-               hasMedia {
-                return
-            }
+           hasMedia {
+            return
+        }
+
         let metadataChanged =
             title != media.title ||
             artist != media.artist ||
@@ -189,11 +200,12 @@ final class LiveMediaState: ObservableObject {
         source = media.source
 
         duration = media.duration
+        
+        if artworkURL != media.artworkURL {
+            artworkURL = media.artworkURL
 
-        /*
-         Do not let a delayed polling response immediately
-         change the play/pause icon back.
-         */
+        }
+
         if Date() >= ignorePlaybackStateUntil {
             isPlaying = media.isPlaying
         }
@@ -213,6 +225,7 @@ final class LiveMediaState: ObservableObject {
     }
 
     var progress: Double {
+
         guard duration > 0 else {
             return 0
         }
@@ -220,6 +233,26 @@ final class LiveMediaState: ObservableObject {
         return min(
             max(position / duration, 0),
             1
+        )
+    }
+    func seek(to newPosition: Double) {
+
+        guard duration > 0 else {
+            return
+        }
+
+        let clampedPosition = min(
+            max(newPosition, 0),
+            duration
+        )
+
+        // Move UI immediately.
+        position = clampedPosition
+
+        // Tell the actual media application.
+        service.seek(
+            to: clampedPosition,
+            source: source
         )
     }
 }

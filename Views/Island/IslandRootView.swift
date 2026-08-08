@@ -192,11 +192,6 @@ struct IslandRootView: View {
                 navigation: navigation
             )
             
-        case .ai:
-            AIWorkspaceView(
-                navigation: navigation
-            )
-            
         case .planner:
             WorkspacePageView(
                 page: .planner
@@ -216,6 +211,8 @@ struct IslandRootView: View {
             WorkspacePageView(
                 page: .timeline
             )
+        case .ai:
+            AIWorkspaceView()
         }
     }
     
